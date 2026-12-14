@@ -1,0 +1,7 @@
+# Base de données générée
+database/livraison.sql.log
+*.log
+
+# Fichiers système
+.DS_Store
+Thumbs.db
