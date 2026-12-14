@@ -24,13 +24,12 @@
 | SGBD choisi (MySQL ou PostgreSQL) | MySQL |
 | Lien du dépôt Git | repo local `ExamS3-1` (remote à ajouter) |
 | Date de dernière mise à jour | 14/12/2026 |
-
 ## Avancement global
 
 | Partie | Progression (cases cochées / total) |
 |---|---|
-| 0. Préparation | 2 / 6 |
-| 1. Conception de la base | / 8 |
+| 0. Préparation | 3 / 6 |
+| 1. Conception de la base | 8 / 8 |
 | 2. Jeu de données de test | / 6 |
 | 3. Saisie des tournées | / 5 |
 | 4. Requêtes : bénéfices et rentabilité | / 6 |
@@ -45,25 +44,25 @@
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Dépôt Git créé et partagé avec l'enseignant | | En cours | repo local créé, remote à ajouter |
+| [x] | Dépôt Git créé et partagé avec l'enseignant | | En cours | repo local créé, remote à ajouter |
 | [ ] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | | À faire | |
-| [x] | Structure MVC en place (`controllers`, `models`, `views`, `config`) | | Fait | dossiers créés à la racine |
-| [ ] | Connexion à la base configurée et testée | | À faire | |
-| [ ] | Répartition des tâches entre les deux membres du binôme | | En cours | binôme identifié, répartition à valider |
+| [x] | Structure MVC en place (`controllers`, `models`, `views`, `config`) | Kiady | Fait | dossiers créés à la racine |
+| [ ] | Connexion à la base configurée et testée | | À faire | `config/db.php` écrit, non testé (pas de MySQL ici) |
+| [x] | Répartition des tâches entre les deux membres du binôme | | Fait | 1-2 Kiady · 3-4-5 Dera · 6-7 Kiady · 8 Dera |
 | [x] | Lecture complète du sujet et liste des questions au besoin | | Fait | sujet PDF lu en entier |
 
 ## 1. Conception de la base de données
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | | À faire | |
-| [ ] | Modèle conceptuel de données (MCD) dessiné | | À faire | |
-| [ ] | Modèle logique de données (MLD) rédigé | | À faire | |
-| [ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison | | À faire | |
-| [ ] | Distance en km définie par couple (dépôt de départ, zone de livraison) | | À faire | |
-| [ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | | À faire | |
-| [ ] | Table des pannes de moto (date de début, date de fin) | | À faire | |
-| [ ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) | | À faire | |
+| [x] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | Kiady | Fait | `docs/schema.md` §1 |
+| [x] | Modèle conceptuel de données (MCD) dessiné | Kiady | Fait | `docs/schema.md` §2 (mermaid) |
+| [x] | Modèle logique de données (MLD) rédigé | Kiady | Fait | `docs/schema.md` §3 |
+| [x] | Tables de référence : motos, livreurs, dépôts, zones de livraison | Kiady | Fait | `database/create_tables.sql` |
+| [x] | Distance en km définie par couple (dépôt de départ, zone de livraison) | Kiady | Fait | table `trajet`, UNIQUE(depot_id, zone_id) |
+| [x] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | Kiady | Fait | table `tournee` + CHECK fin > début |
+| [x] | Table des pannes de moto (date de début, date de fin) | Kiady | Fait | table `panne`, date_fin NULL = en cours |
+| [x] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) | Kiady | Fait | `parametre_salaire` + `versement_minimum` par date d'effet |
 
 Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql` dans le dépôt.
 
@@ -155,7 +154,7 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 | Date | Travail réalisé | Difficultés rencontrées | Prochaine étape |
 |---|---|---|---|
 | 14/12/2026 | Repo Git initialisé, `TODO.md`, arborescence MVC, README, sujet lu | Identifiants du binôme pas encore fournis | Installer Flight MVC et afficher la page d'accueil |
-| | | | |
+| 14/12/2026 | Partie 1 : règles de gestion, MCD/MLD, `create_tables.sql`, `config/db.php` | Pas de MySQL local pour tester le script | Jeu de données de test (`insert_data.sql`) |
 | | | | |
 
 
