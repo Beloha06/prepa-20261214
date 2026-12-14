@@ -31,7 +31,7 @@
 | 0. Préparation | 3 / 6 |
 | 1. Conception de la base | 8 / 8 |
 | 2. Jeu de données de test | 6 / 6 |
-| 3. Saisie des tournées | / 5 |
+| 3. Saisie des tournées | 5 / 5 |
 | 4. Requêtes : bénéfices et rentabilité | / 6 |
 | 5. Pannes et disponibilité | / 5 |
 | 6. Salaire des livreurs | / 7 |
@@ -81,11 +81,11 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Formulaire de saisie : date et heure de début | | À faire | |
-| [ ] | Formulaire de saisie : date et heure de fin | | À faire | |
-| [ ] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) | | À faire | |
-| [ ] | Formulaire de saisie : montant du carburant | | À faire | |
-| [ ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début | | À faire | |
+| [x] | Formulaire de saisie : date et heure de début | Dera | Fait | champ `datetime-local`, `app/views/tournee_form.php` |
+| [x] | Formulaire de saisie : date et heure de fin | Dera | Fait | champ `datetime-local` |
+| [x] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) | Dera | Fait | champ `number`, entier ≥ 0 |
+| [x] | Formulaire de saisie : montant du carburant | Dera | Fait | champ `number`, entier ≥ 0 |
+| [x] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début | Dera | Fait | `controlerTournee()` dans `app/models.php` |
 
 ## 4. Requêtes : bénéfices et rentabilité
 
@@ -156,6 +156,7 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 | 14/12/2026 | Repo Git initialisé, `TODO.md`, arborescence MVC, README, sujet lu | Identifiants du binôme pas encore fournis | Installer Flight MVC et afficher la page d'accueil |
 | 14/12/2026 | Partie 1 : règles de gestion, MCD/MLD, `create_tables.sql`, `config/db.php` | Pas de MySQL local pour tester le script | Jeu de données de test (`insert_data.sql`) |
 | 14/12/2026 | Partie 2 : `insert_data.sql` — 5 motos, 5 livreurs, 2 dépôts, 5 zones, 38 tournées, 3 pannes | Vérification manuelle des chevauchements livreur/moto | Formulaire de saisie des tournées (partie 3) |
+| 14/12/2026 | Partie 3 : formulaire de saisie des tournées, routes, contrôles `controlerTournee()` | Pas de MySQL local : test à faire avec le jeu de données | Requêtes 1 à 4 (partie 4) |
 | | | | |
 
 

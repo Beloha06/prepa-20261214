@@ -25,5 +25,7 @@ function url(string $chemin): string
 
 
 Flight::route('GET /', 'pageAccueil');
+Flight::route('GET /tournee/nouvelle', 'pageNouvelleTournee');
+Flight::route('POST /tournee', 'traiterTournee');
 
 Flight::start();
