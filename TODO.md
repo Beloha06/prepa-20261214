@@ -30,7 +30,7 @@
 |---|---|
 | 0. Préparation | 3 / 6 |
 | 1. Conception de la base | 8 / 8 |
-| 2. Jeu de données de test | / 6 |
+| 2. Jeu de données de test | 6 / 6 |
 | 3. Saisie des tournées | / 5 |
 | 4. Requêtes : bénéfices et rentabilité | / 6 |
 | 5. Pannes et disponibilité | / 5 |
@@ -70,12 +70,12 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Script `insert_data.sql` créé | | À faire | |
-| [ ] | Au moins 4 motos et 4 livreurs | | À faire | |
-| [ ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances | | À faire | |
-| [ ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour | | À faire | |
-| [ ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents | | À faire | |
-| [ ] | Pannes insérées, dont une qui chevauche deux mois | | À faire | |
+| [x] | Script `insert_data.sql` créé | Dera | Fait | `database/insert_data.sql` (38 tournées) |
+| [x] | Au moins 4 motos et 4 livreurs | Dera | Fait | 5 motos, 5 livreurs |
+| [x] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances | Dera | Fait | 2 dépôts, 5 zones, 10 trajets |
+| [x] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour | Dera | Fait | nov. + déc. 2026, 2 à 3 par jour |
+| [x] | Cas particuliers présents : un livreur sur deux motos à deux jours différents | Dera | Fait | livreur 1 : moto 1 le 02/11, moto 2 le 03/11 |
+| [x] | Pannes insérées, dont une qui chevauche deux mois | Dera | Fait | moto 3 : 20/11 → 05/12 |
 
 ## 3. Saisie des tournées
 
@@ -155,6 +155,7 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 |---|---|---|---|
 | 14/12/2026 | Repo Git initialisé, `TODO.md`, arborescence MVC, README, sujet lu | Identifiants du binôme pas encore fournis | Installer Flight MVC et afficher la page d'accueil |
 | 14/12/2026 | Partie 1 : règles de gestion, MCD/MLD, `create_tables.sql`, `config/db.php` | Pas de MySQL local pour tester le script | Jeu de données de test (`insert_data.sql`) |
+| 14/12/2026 | Partie 2 : `insert_data.sql` — 5 motos, 5 livreurs, 2 dépôts, 5 zones, 38 tournées, 3 pannes | Vérification manuelle des chevauchements livreur/moto | Formulaire de saisie des tournées (partie 3) |
 | | | | |
 
 
