@@ -24,8 +24,29 @@ function url(string $chemin): string
 }
 
 
+// ---------- Routes (une par page) ----------
+
+// Étapes 0 et 3
 Flight::route('GET /', 'pageAccueil');
 Flight::route('GET /tournee/nouvelle', 'pageNouvelleTournee');
 Flight::route('POST /tournee', 'traiterTournee');
+
+// Partie 4 — bénéfices et rentabilité
+Flight::route('GET /journal', 'pageJournal');
+Flight::route('GET /benefice/moto', 'pageBeneficeMoto');
+Flight::route('GET /benefice/jour', 'pageBeneficeJour');
+Flight::route('GET /rentables', 'pageRentables');
+
+// Partie 5 — pannes et disponibilité
+Flight::route('GET /pannes', 'pagePannes');
+Flight::route('POST /panne', 'traiterPanne');
+Flight::route('GET /pannes/disponibles', 'pageDisponibilite');
+Flight::route('GET /pannes/taux', 'pageTauxPannes');
+
+// Partie 6 — salaires
+Flight::route('GET /salaires', 'pageSalaires');
+Flight::route('GET /parametres', 'pageParametres');
+Flight::route('POST /parametres/taux', 'traiterTaux');
+Flight::route('POST /parametres/minimum', 'traiterMinimum');
 
 Flight::start();
