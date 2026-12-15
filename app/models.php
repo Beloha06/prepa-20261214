@@ -2,10 +2,7 @@
 
 require_once __DIR__ . '/../config/db.php';
 
-/* ============================================================
- *  Références (formulaires)
- * ========================================================== */
-
+ 
 function listeMotos(): array
 {
     return db()
@@ -315,155 +312,6 @@ function tauxPannes(): array
 }
 
 /* ============================================================
- *  Partie 6 — Salaire des livreurs
- *  Versement = total des recettes de la moto du livreur pour la
- *  journée. Taux et minimums historisés par date d'effet : on
- *  applique toujours la valeur en vigueur à la date du travail,
- *  les salaires déjà calculés ne changent donc jamais.
- * ========================================================== */
-
-/** 1. Salaire journalier de chaque livreur pour une date donnée. */
-function salairesDuJour(string $date): array
-{
-    $sql = 'SELECT DATE(t.debut)                              AS jour,
-                   l.nom                                      AS livreur,
-                   m.immatriculation                          AS moto,
-                   SUM(t.recette)                             AS versement,
-                   COALESCE(vm.montant, 0)                    AS versement_minimum,
-                   ps.taux_atteint,
-                   ps.taux_non_atteint,
-                   CASE WHEN SUM(t.recette) >= COALESCE(vm.montant, 0)
-                        THEN ps.taux_atteint
-                        ELSE ps.taux_non_atteint
-                   END                                        AS taux_applique,
-                   ROUND(SUM(t.recette) *
-                         CASE WHEN SUM(t.recette) >= COALESCE(vm.montant, 0)
-                              THEN ps.taux_atteint
-                              ELSE ps.taux_non_atteint
-                         END / 100)                           AS salaire
-              FROM tournee t
-              JOIN moto    m ON m.id = t.moto_id
-              JOIN livreur l ON l.id = t.livreur_id
-              LEFT JOIN versement_minimum vm
-                     ON vm.moto_id = t.moto_id
-                    AND vm.date_effet = (
-                          SELECT MAX(v2.date_effet)
-                            FROM versement_minimum v2
-                           WHERE v2.moto_id = t.moto_id
-                             AND v2.date_effet <= DATE(t.debut)
-                    )
-              JOIN parametre_salaire ps
-                ON ps.date_effet = (
-                          SELECT MAX(p2.date_effet)
-                            FROM parametre_salaire p2
-                           WHERE p2.date_effet <= DATE(t.debut)
-                    )
-             WHERE DATE(t.debut) = ?
-             GROUP BY DATE(t.debut), t.livreur_id, l.nom, t.moto_id,
-                      m.immatriculation, vm.montant,
-                      ps.taux_atteint, ps.taux_non_atteint
-             ORDER BY livreur';
-    $stmt = db()->prepare($sql);
-    $stmt->execute([$date]);
-    return $stmt->fetchAll();
-}
-
-/** Historique des pourcentages (les lignes passées ne sont pas modifiables). */
-function listeTaux(): array
-{
-    $sql = 'SELECT date_effet, taux_atteint, taux_non_atteint
-              FROM parametre_salaire
-             ORDER BY date_effet DESC';
-    return db()->query($sql)->fetchAll();
-}
-
-/**
- * Ajoute (ou met à jour si la date est future) un jeu de pourcentages.
- * Un paramètre déjà en vigueur n'est jamais écrasé : c'est ce qui
- * garantit que les anciens salaires restent inchangés.
- */
-function controlerTaux(string $dateEffet, $tauxAtteint, $tauxNonAtteint): array
-{
-    $erreurs = [];
-
-    if (!validerDate($dateEffet)) {
-        $erreurs[] = 'La date d\'effet doit être au format AAAA-MM-JJ.';
-    }
-    $champs = ['taux atteint (25 %)' => $tauxAtteint, 'taux non atteint (8 %)' => $tauxNonAtteint];
-    foreach ($champs as $libelle => $valeur) {
-        if ($valeur === '' || !is_numeric($valeur) || (float) $valeur < 0 || (float) $valeur > 100) {
-            $erreurs[] = 'Le ' . $libelle . ' doit être un pourcentage entre 0 et 100.';
-        }
-    }
-    if ($erreurs !== []) {
-        return $erreurs;
-    }
-
-    $stmt = db()->prepare('SELECT 1 FROM parametre_salaire WHERE date_effet = ?');
-    $stmt->execute([$dateEffet]);
-    if ($stmt->fetch() !== false && $dateEffet <= date('Y-m-d')) {
-        $erreurs[] = 'Un pourcentage s\'applique déjà à cette date : ajoutez une date d\'effet plus '
-            . 'récente, sinon les salaires déjà calculés changeraient.';
-    }
-
-    return $erreurs;
-}
-
-function insererTaux(string $dateEffet, $tauxAtteint, $tauxNonAtteint): void
-{
-    $sql = 'INSERT INTO parametre_salaire (date_effet, taux_atteint, taux_non_atteint)
-            VALUES (?, ?, ?)
-            ON DUPLICATE KEY UPDATE taux_atteint = VALUES(taux_atteint),
-                                    taux_non_atteint = VALUES(taux_non_atteint)';
-    db()->prepare($sql)->execute([$dateEffet, (float) $tauxAtteint, (float) $tauxNonAtteint]);
-}
-
-/** Historique des versements minimums par moto. */
-function listeMinimums(): array
-{
-    $sql = 'SELECT v.moto_id, m.immatriculation, v.date_effet, v.montant
-              FROM versement_minimum v
-              JOIN moto m ON m.id = v.moto_id
-             ORDER BY m.immatriculation, v.date_effet DESC';
-    return db()->query($sql)->fetchAll();
-}
-
-function controlerMinimum(int $motoId, string $dateEffet, $montant): array
-{
-    $erreurs = [];
-
-    if ($motoId <= 0) {
-        $erreurs[] = 'Choisissez une moto.';
-    }
-    if (!validerDate($dateEffet)) {
-        $erreurs[] = 'La date d\'effet doit être au format AAAA-MM-JJ.';
-    }
-    if ($montant === '' || !ctype_digit((string) $montant)) {
-        $erreurs[] = 'Le versement minimum doit être un montant entier en Ariary.';
-    }
-    if ($erreurs !== []) {
-        return $erreurs;
-    }
-
-    $stmt = db()->prepare('SELECT 1 FROM versement_minimum WHERE moto_id = ? AND date_effet = ?');
-    $stmt->execute([$motoId, $dateEffet]);
-    if ($stmt->fetch() !== false && $dateEffet <= date('Y-m-d')) {
-        $erreurs[] = 'Un versement minimum s\'applique déjà à cette moto pour cette date : '
-            . 'choisissez une date d\'effet plus récente.';
-    }
-
-    return $erreurs;
-}
-
-function insererMinimum(int $motoId, string $dateEffet, $montant): void
-{
-    $sql = 'INSERT INTO versement_minimum (moto_id, date_effet, montant)
-            VALUES (?, ?, ?)
-            ON DUPLICATE KEY UPDATE montant = VALUES(montant)';
-    db()->prepare($sql)->execute([$motoId, $dateEffet, (int) $montant]);
-}
-
-/* ============================================================
  *  Utilitaires
  * ========================================================== */
 
@@ -474,12 +322,4 @@ function validerDate(string $date): bool
         return false;
     }
     return checkdate((int) $m[2], (int) $m[3], (int) $m[1]);
-}
-
-/** Liste des jours qui ont vu au moins une tournée (pour les listes déroulantes). */
-function joursDeTournee(): array
-{
-    return db()
-        ->query('SELECT DISTINCT DATE(debut) AS jour FROM tournee ORDER BY jour DESC')
-        ->fetchAll();
 }

@@ -68,34 +68,16 @@ Toutes les routes sont déclarées dans `public/index.php`.
 | POST | `/panne` | Enregistre une période de panne (chevauchements refusés) | 5 |
 | GET | `/pannes/disponibles?date=AAAA-MM-JJ` | Motos disponibles à une date donnée | 5.1 |
 | GET | `/pannes/taux` | Taux de pannes par mois et par moto (base 25 jours) | 5.2 |
-| GET | `/salaires?date=AAAA-MM-JJ` | Salaire journalier de chaque livreur | 6.1 |
-| GET | `/parametres` | Pourcentages et versements minimums (historisés) | 6 |
-| POST | `/parametres/taux` | Enregistre de nouveaux pourcentages datés | 6 |
-| POST | `/parametres/minimum` | Enregistre un versement minimum daté | 6 |
 
 ## Requêtes SQL
 
 `database/requetes.sql` contient les requêtes du sujet, numérotées comme dans
-l'énoncé (4.1 → 4.4, 5.1 → 5.2, 6.1) avec les commentaires de vérification.
+l'énoncé (4.1 → 4.4 et 5.1 → 5.2) avec les commentaires de vérification.
 Exécution :
 
 ```bash
 mysql -u root -p livraison_moto < database/requetes.sql
 ```
-
-## Tests
-
-`tests/testes.php` vérifie le jeu de données, les quatre requêtes de la
-partie 4, la disponibilité et les taux de pannes, les salaires, tous les
-contrôles de saisie, l'historisation des pourcentages, puis (si `TEST_URL`
-est défini) les 11 pages HTTP.
-
-```bash
-php tests/testes.php                                            # requêtes SQL
-TEST_URL=http://127.0.0.1:8099 php tests/testes.php             # + pages HTTP
-```
-
-Bilan attendu : `50 vérification(s), 0 échec(s).`
 
 ## Organisation
 
@@ -109,7 +91,7 @@ Bilan attendu : `50 vérification(s), 0 échec(s).`
 | `database/` | Scripts SQL : `create_tables.sql`, `insert_data.sql`, `requetes.sql` |
 | `docs/` | Schéma de la base (MCD/MLD), documents |
 | `lib/` | Framework Flight (fourni) |
-| `tests/` | Tests de bout en bout |
+| `tests/` | Dossier de tests (vide) |
 
 ## Répartition du travail
 

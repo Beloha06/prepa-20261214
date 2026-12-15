@@ -42,13 +42,5 @@
             <td>5.2 Taux de pannes par mois et par moto (base 25 jours)</td>
             <td><a href="<?= url('/pannes/taux') ?>">Taux de pannes</a></td>
         </tr>
-        <tr>
-            <td>6.1 Salaire journalier de chaque livreur</td>
-            <td><a href="<?= url('/salaires') ?>">Salaires</a></td>
-        </tr>
-        <tr>
-            <td>6. Modification des pourcentages et du versement minimum (historisés)</td>
-            <td><a href="<?= url('/parametres') ?>">Paramètres</a></td>
-        </tr>
     </tbody>
 </table>

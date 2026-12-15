@@ -43,10 +43,4 @@ Flight::route('POST /panne', 'traiterPanne');
 Flight::route('GET /pannes/disponibles', 'pageDisponibilite');
 Flight::route('GET /pannes/taux', 'pageTauxPannes');
 
-// Partie 6 — salaires
-Flight::route('GET /salaires', 'pageSalaires');
-Flight::route('GET /parametres', 'pageParametres');
-Flight::route('POST /parametres/taux', 'traiterTaux');
-Flight::route('POST /parametres/minimum', 'traiterMinimum');
-
 Flight::start();

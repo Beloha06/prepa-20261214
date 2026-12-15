@@ -34,9 +34,9 @@
 | 3. Saisie des tournées | 5 / 5 |
 | 4. Requêtes : bénéfices et rentabilité | 7 / 7 |
 | 5. Pannes et disponibilité | 5 / 5 |
-| 6. Salaire des livreurs | 7 / 7 |
-| 7. Application web (Flight MVC) | 7 / 7 |
-| 8. Finalisation | 5 / 5 |
+| 6. Salaire des livreurs | 0 / 7 |
+| 7. Application web (Flight MVC) | 6 / 7 |
+| 8. Finalisation | 3 / 5 |
 
 ---
 
@@ -115,13 +115,13 @@ Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dan
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [x] | Saisie du versement minimum par moto | Kiady | Fait | page `/parametres`, `versement_minimum` historisé |
-| [x] | Versement du jour = total des recettes de la moto pour la journée | Kiady | Fait | `SUM(recette)` groupé par jour / moto / livreur |
-| [x] | Règle : 25 % du versement si versement ≥ minimum | Kiady | Fait | `salairesDuJour()` (taux historisé) |
-| [x] | Règle : 8 % du versement si versement < minimum | Kiady | Fait | idem |
-| [x] | Pourcentages (25 % et 8 %) modifiables depuis l'application | Kiady | Fait | page `/parametres` : nouvelle ligne `date_effet`, jamais d'écrasement |
-| [x] | Affichage du salaire journalier de chaque livreur | Kiady | Fait | page `/salaires?date=AAAA-MM-JJ` |
-| [x] | Vérification : après modification des pourcentages, les anciens salaires restent inchangés | Kiady | Fait | `tests/testes.php` §6 : 08/12 reste à 3 360 Ar après passage à 30 %/10 % au 01/01/2027 |
+| [ ] | Saisie du versement minimum par moto | | À faire | code retiré le 15/12/2026 |
+| [ ] | Versement du jour = total des recettes de la moto pour la journée | | À faire | code retiré le 15/12/2026 |
+| [ ] | Règle : 25 % du versement si versement ≥ minimum | | À faire | code retiré le 15/12/2026 |
+| [ ] | Règle : 8 % du versement si versement < minimum | | À faire | code retiré le 15/12/2026 |
+| [ ] | Pourcentages (25 % et 8 %) modifiables depuis l'application | | À faire | code retiré le 15/12/2026 |
+| [ ] | Affichage du salaire journalier de chaque livreur | | À faire | code retiré le 15/12/2026 |
+| [ ] | Vérification : après modification des pourcentages, les anciens salaires restent inchangés | | À faire | code retiré le 15/12/2026 |
 
 Indice de conception : conserver l'historique des paramètres avec une date d'application, ou enregistrer le pourcentage utilisé au moment du calcul.
 
@@ -129,22 +129,22 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [x] | Routes définies et documentées | Kiady | Fait | 13 routes dans `public/index.php`, tableau dans `README.md` |
+| [x] | Routes définies et documentées | Kiady | Fait | 11 routes (étapes 3 à 5) dans `public/index.php`, tableau dans `README.md` |
 | [x] | Page liste journalière motos / livreurs (requête 1) | Kiady | Fait | `/journal` |
 | [x] | Pages bénéfice par moto et bénéfice par jour (requêtes 2 et 3) | Kiady | Fait | `/benefice/moto`, `/benefice/jour` |
 | [x] | Page des tournées les plus rentables par jour (requête 4) | Kiady | Fait | `/rentables` |
 | [x] | Pages pannes : saisie, motos disponibles, taux de pannes | Kiady | Fait | `/pannes`, `/pannes/disponibles`, `/pannes/taux` |
-| [x] | Page salaire journalier et page de paramétrage des pourcentages | Kiady | Fait | `/salaires`, `/parametres` |
-| [x] | Navigation entre les pages (menu) | Kiady | Fait | menu complet dans `app/views/layout.php` |
+| [ ] | Page salaire journalier et page de paramétrage des pourcentages | | À faire | code retiré le 15/12/2026 |
+| [x] | Navigation entre les pages (menu) | Kiady | Fait | menu des pages des étapes 1 à 5 dans `app/views/layout.php` |
 
 ## 8. Finalisation
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [x] | Application testée de bout en bout avec le jeu de données | Dera | Fait | `php tests/testes.php` → 50 vérifications, 0 échec (dont les 11 pages HTTP) |
+| [ ] | Application testée de bout en bout avec le jeu de données | | À faire | script de tests retiré le 15/12/2026 |
 | [x] | Dépôt propre : `create_tables.sql`, `insert_data.sql`, `requetes.sql`, schéma, `README.md` | Dera | Fait | `database/`, `docs/schema.md`, `README.md` |
 | [x] | `README.md` : installation, identifiants de test, répartition du travail | Dera | Fait | voir `README.md` |
-| [x] | Dernier commit poussé avant l'heure limite | Dera | Fait | commits `etape-4` à `etape-8` poussés sur `origin/master` |
+| [x] | Dernier commit poussé avant l'heure limite | Dera | Fait | commits poussés sur `origin/master` |
 | [ ] | Les deux membres du binôme sont capables d'expliquer toutes les requêtes | Dera | En cours | révision croisée prévue : relire `requetes.sql` à deux |
 
 ---
@@ -160,6 +160,4 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 | 15/12/2026 | Partie 4 : `requetes.sql` (requêtes 1 à 4 numérotées) + pages `/journal`, `/benefice/moto`, `/benefice/jour`, `/rentables` | Écriture de la requête 4 sans fonction fenêtrée (compatibilité MySQL 5.7) | Pannes et disponibilité (partie 5) |
 | 15/12/2026 | Partie 5 : saisie des pannes, `/pannes/disponibles`, `/pannes/taux` (base 25 jours) | Calcul des jours de panne chevauchant deux mois (GREATEST/LEAST + LAST_DAY) | Salaires (partie 6) |
 | 15/12/2026 | Partie 6 : salaires journaliers, pourcentages et versements minimums historisés | Garantir que modifier un pourcent ne change pas les anciens salaires → historisation par `date_effet` | Application web complète (partie 7) |
-| 15/12/2026 | Partie 7 : 13 routes, menu de navigation, README (installation + routes) | PHP 8 requis par Flight, seul PHP 7.3 de XAMPP disponible → PHP 8 portable utilisé pour les tests | Tests de bout en bout (partie 8) |
-| 15/12/2026 | Partie 8 : `tests/testes.php` (50 vérifications, 0 échec), README complet, TODO mis à jour | Mise en place d'un MariaDB de test sans droits root | Révision croisée des requêtes à deux |
 | | | | |

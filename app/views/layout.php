@@ -39,8 +39,6 @@
     <a href="<?= url('/pannes') ?>">Pannes</a>
     <a href="<?= url('/pannes/disponibles') ?>">Motos disponibles</a>
     <a href="<?= url('/pannes/taux') ?>">Taux de pannes</a>
-    <a href="<?= url('/salaires') ?>">Salaires</a>
-    <a href="<?= url('/parametres') ?>">Paramètres</a>
 </nav>
 <main>
     <h1><?= h($titre) ?></h1>
